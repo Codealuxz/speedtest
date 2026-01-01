@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: #000000;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #666666;
+    font-weight: 400;
+}
+
+.test-card {
+    display: none;
+    background: #f8f8f8;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.test-card.visible {
+    display: block;
+}
+
+.speedometer-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.speedometer {
+    text-align: center;
+}
+
+.speedometer-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #666666;
+}
+
+.gauge-container {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    height: 180px;
+    margin: 0 auto 20px;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 20;
+    stroke-linecap: round;
+}
+
+.gauge-progress {
+    fill: none;
+    stroke-width: 20;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+.gauge-progress.download {
+    stroke: #000000;
+}
+
+.gauge-progress.upload {
+    stroke: #666666;
+}
+
+.gauge-ticks {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100px;
+    pointer-events: none;
+}
+
+.gauge-tick {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: #cccccc;
+    transform-origin: center center;
+}
+
+.gauge-tick.major {
+    height: 14px;
+    width: 2px;
+    background: #999999;
+}
+
+.gauge-label {
+    position: absolute;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #666666;
+    white-space: nowrap;
+}
+
+.gauge-needle-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100px;
+    pointer-events: none;
+}
+
+.gauge-needle {
+    position: absolute;
+    width: 3px;
+    height: 65px;
+    background: #000000;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+    transform-origin: bottom center;
+    transform: rotate(-90deg);
+    transition: transform 0.3s ease;
+    border-radius: 2px;
+}
+
+.gauge-needle::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 10px solid #000000;
+}
+
+.gauge-center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #000000;
+    border-radius: 50%;
+    bottom: 13px;
+    left: 50%;
+    margin-left: -7px;
+    z-index: 20;
+}
+
+.speedometer-value-display {
+    text-align: center;
+}
+
+.speedometer-value {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000000;
+    font-variant-numeric: tabular-nums;
+}
+
+.speedometer-unit {
+    font-size: 1rem;
+    margin-top: 5px;
+    font-weight: 500;
+    color: #666666;
+}
+
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.metric-box {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #666666;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000000;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-unit {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    font-weight: 500;
+    color: #666666;
+}
+
+.controls {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-primary {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+}
+
+.btn-primary:hover {
+    background: #333333;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.status {
+    color: #666666;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .test-card {
+        padding: 25px 20px;
+    }
+
+    .speedometer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .gauge-container {
+        max-width: 220px;
+        height: 130px;
+    }
+
+    .speedometer-value {
+        font-size: 2.5rem;
+    }
+
+    .metric-row {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-value {
+        font-size: 2rem;
+    }
+
+    .btn-primary {
+        padding: 16px 40px;
+        font-size: 1rem;
+    }
+}

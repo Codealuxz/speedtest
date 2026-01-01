@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Test - Multi-threaded</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Speed Test</h1>
+            <p class="subtitle">Test de vitesse multi-thread haute précision</p>
+        </header>
+
+        <div class="test-card">
+            <!-- Speedometers -->
+            <div class="speedometer-container">
+                <!-- Download Speedometer -->
+                <div class="speedometer" id="download-speedometer">
+                    <div class="speedometer-label">DOWNLOAD</div>
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 200 120">
+                            <defs>
+                                <linearGradient id="gradient-download" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="0"/>
+                            <path class="gauge-progress download" id="download-arc" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                        </svg>
+                        <div class="gauge-ticks" id="download-ticks"></div>
+                        <div class="gauge-needle-container">
+                            <div class="gauge-needle" id="download-needle"></div>
+                        </div>
+                        <div class="gauge-center"></div>
+                    </div>
+                    <div class="speedometer-value-display">
+                        <div class="speedometer-value" id="download">0</div>
+                        <div class="speedometer-unit">Mbps</div>
+                    </div>
+                </div>
+
+                <!-- Upload Speedometer -->
+                <div class="speedometer" id="upload-speedometer">
+                    <div class="speedometer-label">UPLOAD</div>
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 200 120">
+                            <defs>
+                                <linearGradient id="gradient-upload" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="0"/>
+                            <path class="gauge-progress upload" id="upload-arc" d="M 20 100 A 80 80 0 0 1 180 100" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                        </svg>
+                        <div class="gauge-ticks" id="upload-ticks"></div>
+                        <div class="gauge-needle-container">
+                            <div class="gauge-needle" id="upload-needle"></div>
+                        </div>
+                        <div class="gauge-center"></div>
+                    </div>
+                    <div class="speedometer-value-display">
+                        <div class="speedometer-value" id="upload">0</div>
+                        <div class="speedometer-unit">Mbps</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrics Row -->
+            <div class="metric-row">
+                <div class="metric-box">
+                    <div class="metric-label">Ping</div>
+                    <div class="metric-value" id="ping">--</div>
+                    <div class="metric-unit">ms</div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-label">Jitter</div>
+                    <div class="metric-value" id="jitter">--</div>
+                    <div class="metric-unit">ms</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contrôles -->
+        <div class="controls">
+            <button id="startBtn" class="btn-primary">
+                Démarrer le test
+            </button>
+            <div class="status" id="status">Prêt à tester</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
